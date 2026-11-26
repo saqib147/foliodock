@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HubOS — Product Blueprint & Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0f1626;
+      --bg-card: rgba(17, 24, 39, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --coral: #f43f5e;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -5%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(700px 450px at 90% 5%, rgba(244, 63, 94, 0.14), transparent 60%),
+        radial-gradient(800px 600px at 50% 60%, rgba(16, 185, 129, 0.08), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--coral));
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: rgba(255,255,255,0.06);
+      color: #fff; cursor: pointer; transition: all 0.18s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+      border-color: transparent; box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .pill-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.35); color: #c7d2fe;
+    }
+    .pill.emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+    .pill.coral { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #fecdd3; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 720px; margin: 0 auto 32px; color: var(--text-muted); font-size: 1.08rem;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px;
+    }
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 18px; text-align: left; backdrop-filter: blur(12px);
+    }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 26px; }
+    .eyebrow {
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #818cf8; margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.03em;
+    }
+    .section-head p { color: var(--text-muted); margin-top: 6px; max-width: 680px; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px; backdrop-filter: blur(14px); transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      margin-bottom: 14px; font-size: 1.15rem; font-weight: 700;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Interactive Mockup Frame */
+    .mockup-shell {
+      background: #0b1120; border: 1px solid var(--border-strong); border-radius: 22px;
+      overflow: hidden; box-shadow: var(--shadow);
+    }
+    .mockup-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 12px 18px; background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid var(--border);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .tab-group { display: flex; gap: 6px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 10px; }
+    .tab-btn {
+      padding: 6px 14px; border-radius: 8px; border: none; background: transparent;
+      color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--indigo); color: #fff; }
+    .mockup-body { padding: 24px; min-height: 460px; }
+
+    /* Private Workspace Mockup */
+    .ws-layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
+    .ws-sidebar {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+    }
+    .ws-space {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 10px; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 4px;
+    }
+    .ws-space.active { background: rgba(99,102,241,0.18); color: #fff; font-weight: 600; }
+    .vis-badge {
+      font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; font-weight: 700; text-transform: uppercase;
+    }
+    .vis-pub { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .vis-unl { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .vis-prv { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+
+    .cmd-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(15,23,42,0.9); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 18px;
+    }
+    .cmd-bar input {
+      flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 0.88rem;
+    }
+    .kbd {
+      font-size: 0.72rem; padding: 2px 7px; border-radius: 6px;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    .bento-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bento-tile {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .bento-tile.span-2 { grid-column: span 2; }
+    .bento-tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-chip {
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 7px;
+      background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--border);
+    }
+
+    /* Public Creator Hub Mockup */
+    .pub-wrap {
+      border-radius: 18px; padding: 28px; transition: background 0.3s, color 0.3s;
+    }
+    .pub-theme-indigo { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%); color: #fff; }
+    .pub-theme-sunset { background: linear-gradient(135deg, #4c0519 0%, #9f1239 45%, #7c2d12 100%); color: #fff; }
+    .pub-theme-mint { background: linear-gradient(135deg, #042f2e 0%, #065f46 50%, #0f172a 100%); color: #fff; }
+    .pub-theme-paper { background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); color: #0f172a; }
+    .pub-theme-paper .pub-card { background: #ffffff; border-color: rgba(15,23,42,0.12); color: #0f172a; }
+    .pub-theme-paper .pub-muted { color: #475569; }
+    .pub-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 18px;
+      background: linear-gradient(135deg, #f43f5e, #f59e0b); display: grid; place-items: center;
+      font-weight: 800; font-size: 1.2rem; color: #fff;
+    }
+    .pub-card {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px; padding: 16px; backdrop-filter: blur(12px);
+    }
+    .pub-muted { color: rgba(255,255,255,0.75); font-size: 0.84rem; }
+    .theme-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .theme-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(0,0,0,0.25); color: #fff; cursor: pointer;
+    }
+
+    /* Color Swatches */
+    .swatch {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-card);
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch-color { height: 74px; }
+    .swatch-info { padding: 12px; }
+    .swatch-name { font-size: 0.86rem; font-weight: 700; }
+    .swatch-hex { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); background: rgba(255,255,255,0.03);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Roadmap */
+    .phase-card { position: relative; overflow: hidden; }
+    .phase-num {
+      display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 4px 10px;
+      border-radius: 8px; margin-bottom: 12px;
+    }
+    .check-list { list-style: none; margin-top: 10px; }
+    .check-list li {
+      position: relative; padding-left: 20px; margin-bottom: 7px; font-size: 0.86rem; color: var(--text-muted);
+    }
+    .check-list li::before {
+      content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 48px; margin-top: 32px;
+      color: var(--text-muted); font-size: 0.84rem; text-align: center;
+    }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; padding: 10px 16px; border-radius: 10px;
+      background: var(--emerald); color: #042f2e; font-weight: 700; font-size: 0.82rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .kpi-grid, .grid-4, .grid-3, .grid-2, .ws-layout, .bento-demo { grid-template-columns: 1fr; }
+      .bento-tile.span-2 { grid-column: span 1; }
+      .nav-links { display: none; }
+    }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .topbar, .btn, .theme-pills { display: none !important; }
+      .card, .kpi, .table-wrap, .mockup-shell { border-color: #cbd5e1; background: #fff; color: #0f172a; box-shadow: none; }
+      .hero h1 { -webkit-text-fill-color: #0f172a; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <span>HubOS <span style="font-weight:500;color:var(--text-muted);font-size:0.82rem;">Blueprint v1.0</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#usp">USP</a>
+        <a href="#mockups">Interactive Mockups</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#design">Design System</a>
+        <a href="#requirements">FR & NFR</a>
+        <a href="#economics">Free Hosting</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <button class="btn btn-primary" onclick="window.print()">Export / Print PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill">Open Source · MIT License</span>
+        <span class="pill emerald">50/50 Workspace + Public Hub</span>
+        <span class="pill coral">$0/mo Free Hosting Architecture</span>
+      </div>
+      <h1>Organize Once.<br />Share Anywhere.</h1>
+      <p>
+        An open-source alternative to Beacons.ai reimagined as a universal resource engine:
+        a fast <strong>Modern Bento &amp; Glass</strong> private command center for your projects, links, docs, and socials —
+        paired with a <strong>Playful Creator Canvas</strong> that publishes any Space in one click.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val" style="color:#818cf8;">50 / 50</div>
+          <div class="kpi-label">Personal Organizer + Public Creator Hub</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" style="color:#34d399;">&lt; 50 ms</div>
+          <div class="kpi-label">Global Ctrl+K Fuzzy Quick Access</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" style="color:#fb7185;">$0 / mo</div>
+          <div class="kpi-label">Vercel + Supabase + Cloudflare R2 Free Tier</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" style="color:#fbbf24;">3-Tier</div>
+          <div class="kpi-label">Private · Unlisted Token · Public Visibility</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USP -->
+    <section id="usp">
+      <div class="section-head">
+        <div class="eyebrow">01 · Positioning &amp; Differentiation</div>
+        <h2>4-Pillar Unique Selling Proposition</h2>
+        <p>Developer &amp; indie-maker defaults backed by a universal resource engine supporting everything on the internet.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-box" style="background:rgba(99,102,241,0.18);color:#a5b4fc;">⇄</div>
+          <h3>Organize Once, Share Anywhere</h3>
+          <p>Stop maintaining separate bookmarks and link-in-bio pages. Flip any Space or Card from Private to Public or Unlisted in one click.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" style="background:rgba(244,63,94,0.18);color:#fda4af;">✦</div>
+          <h3>Universal Smart Cards</h3>
+          <p>Paste any URL — GitHub, Drive, Figma, YouTube, Notion, Spotify, PDFs, or socials — and auto-render rich previews, icons, and embeds.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" style="background:rgba(16,185,129,0.18);color:#6ee7b7;">◫</div>
+          <h3>Project-Centric Grouping</h3>
+          <p>Bundle a project's repo, live demo, docs, status pill, and notes into a single rich Project Card instead of scattered flat links.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" style="background:rgba(245,158,11,0.18);color:#fcd34d;">⚡</div>
+          <h3>100% Free &amp; Portable</h3>
+          <p>MIT-licensed, zero forced branding, full JSON &amp; Markdown export/import, and 1-click Docker/Vercel self-hosting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MOCKUPS -->
+    <section id="mockups">
+      <div class="section-head">
+        <div class="eyebrow">02 · Interactive Experience Preview</div>
+        <h2>Dual-Mode Interface: Workspace &amp; Public Hub</h2>
+        <p>Switch between the Private Bento Command Center (try typing in the Ctrl+K search!) and the Public Creator Hub (try switching themes).</p>
+      </div>
+
+      <div class="mockup-shell">
+        <div class="mockup-toolbar">
+          <div class="dots">
+            <span class="dot" style="background:#ef4444;"></span>
+            <span class="dot" style="background:#f59e0b;"></span>
+            <span class="dot" style="background:#10b981;"></span>
+          </div>
+          <div class="tab-group">
+            <button class="tab-btn active" id="tab-private" onclick="switchMockup('private')">Private Workspace (Bento Glass)</button>
+            <button class="tab-btn" id="tab-public" onclick="switchMockup('public')">Public Hub (/u/alexdev)</button>
+          </div>
+          <span class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="mock-url">app.hubos.dev/workspace</span>
+        </div>
+
+        <!-- PRIVATE WORKSPACE MOCKUP -->
+        <div class="mockup-body" id="view-private">
+          <div class="ws-layout">
+            <aside class="ws-sidebar">
+              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:10px;font-weight:700;">Spaces (Canvases)</div>
+              <div class="ws-space active"><span>🚀 Side Projects</span><span class="vis-badge vis-pub">Public</span></div>
+              <div class="ws-space"><span>✨ Main Profile</span><span class="vis-badge vis-pub">Public</span></div>
+              <div class="ws-space"><span>📂 Client Kit</span><span class="vis-badge vis-unl">Unlisted</span></div>
+              <div class="ws-space"><span>📚 Research &amp; Docs</span><span class="vis-badge vis-prv">Private</span></div>
+              <div class="ws-space"><span>🔖 Daily Bookmarks</span><span class="vis-badge vis-prv">Private</span></div>
+              <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:0.76rem;color:var(--text-muted);">
+                Layout: <strong style="color:#fff;">Bento Grid</strong><br />
+                Cards Indexed: <strong style="color:#fff;">48</strong>
+              </div>
+            </aside>
+
+            <div>
+              <div class="cmd-bar">
+                <span style="color:#818cf8;font-weight:700;">⌘</span>
+                <input id="quick-search" type="text" placeholder="Type to filter cards live (e.g., github, drive, figma, api)..." oninput="filterCards(this.value)" />
+                <span class="kbd mono">Ctrl + K</span>
+              </div>
+
+              <div class="bento-demo" id="bento-cards">
+                <div class="bento-tile span-2" data-tags="project github repo api nextjs live">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <span style="font-size:0.72rem;color:#818cf8;font-weight:700;">PROJECT CARD · 2×1</span>
+                      <span class="vis-badge vis-pub">Active</span>
+                    </div>
+                    <h4 style="font-size:1.05rem;margin-bottom:4px;">HubOS Open-Source Engine</h4>
+                    <p style="font-size:0.83rem;color:var(--text-muted);">Next.js + Supabase resource hub with universal metadata unfurling and bento canvas.</p>
+                  </div>
+                  <div class="bento-tag-row">
+                    <span class="mini-chip mono">github.com/alex/hubos</span>
+                    <span class="mini-chip">Live Demo ↗</span>
+                    <span class="mini-chip">PRD.md</span>
+                  </div>
+                </div>
+
+                <div class="bento-tile" data-tags="doc drive pdf architecture specs">
+                  <div>
+                    <span style="font-size:0.72rem;color:#34d399;font-weight:700;">DOCUMENT · DRIVE</span>
+                    <h4 style="font-size:0.95rem;margin-top:4px;">System Specs &amp; Deck</h4>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Linked Google Drive folder + uploaded PDFs (4.2 MB).</p>
+                  </div>
+                  <span class="mini-chip" style="width:fit-content;">Open Drive ↗</span>
+                </div>
+
+                <div class="bento-tile" data-tags="figma design ui mockup embed">
+                  <div>
+                    <span style="font-size:0.72rem;color:#fb7185;font-weight:700;">EMBED · FIGMA</span>
+                    <h4 style="font-size:0.95rem;margin-top:4px;">Brand &amp; Bento UI Kit</h4>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Interactive component tokens and responsive grids.</p>
+                  </div>
+                  <span class="mini-chip" style="width:fit-content;">Figma Live ↗</span>
+                </div>
+
+                <div class="bento-tile" data-tags="social youtube twitter x github">
+                  <div>
+                    <span style="font-size:0.72rem;color:#fbbf24;font-weight:700;">SOCIAL CLUSTER</span>
+                    <h4 style="font-size:0.95rem;margin-top:4px;">Creator Channels</h4>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">GitHub · YouTube · X · LinkedIn synced to public hub.</p>
+                  </div>
+                  <span class="mini-chip" style="width:fit-content;">4 Links · 1.2k clicks</span>
+                </div>
+
+                <div class="bento-tile" data-tags="note markdown checklist launch">
+                  <div>
+                    <span style="font-size:0.72rem;color:#38bdf8;font-weight:700;">MARKDOWN NOTE · PRIVATE</span>
+                    <h4 style="font-size:0.95rem;margin-top:4px;">Launch Checklist</h4>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Private notes never leak to /u/username (RLS protected).</p>
+                  </div>
+                  <span class="vis-badge vis-prv" style="width:fit-content;">Private Only</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PUBLIC CREATOR HUB MOCKUP -->
+        <div class="mockup-body hidden" id="view-public">
+          <div class="pub-wrap pub-theme-indigo" id="pub-canvas">
+            <div class="pub-header">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="avatar">AD</div>
+                <div>
+                  <h3 style="font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;">Alex Dev <span style="font-size:0.82rem;opacity:0.75;font-weight:500;">@alexdev</span></h3>
+                  <div class="pub-muted">Indie Maker · Full-Stack Engineer · Building Open-Source Tools</div>
+                </div>
+              </div>
+              <div class="theme-pills">
+                <button class="theme-pill" onclick="setPubTheme('pub-theme-indigo')">Glass Indigo</button>
+                <button class="theme-pill" onclick="setPubTheme('pub-theme-sunset')">Sunset Creator</button>
+                <button class="theme-pill" onclick="setPubTheme('pub-theme-mint')">Cyber Mint</button>
+                <button class="theme-pill" onclick="setPubTheme('pub-theme-paper')">Minimal Paper</button>
+              </div>
+            </div>
+
+            <div class="bento-demo">
+              <div class="pub-card span-2">
+                <div style="font-size:0.74rem;font-weight:700;opacity:0.8;margin-bottom:6px;">FEATURED PROJECT</div>
+                <h4 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">HubOS — Open-Source Resource Hub</h4>
+                <p class="pub-muted" style="margin-bottom:12px;">Organize projects, links, socials &amp; docs in one place. Flip any collection public in 1 click.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <span class="mini-chip">★ 420 on GitHub</span>
+                  <span class="mini-chip">Try Live Demo ↗</span>
+                  <span class="mini-chip">Read Docs</span>
+                </div>
+              </div>
+              <div class="pub-card">
+                <div style="font-size:0.74rem;font-weight:700;opacity:0.8;margin-bottom:6px;">SOCIALS</div>
+                <h4 style="font-size:1rem;font-weight:700;margin-bottom:8px;">Connect Everywhere</h4>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="mini-chip">GitHub</span>
+                  <span class="mini-chip">X / Twitter</span>
+                  <span class="mini-chip">YouTube</span>
+                  <span class="mini-chip">LinkedIn</span>
+                </div>
+              </div>
+              <div class="pub-card">
+                <div style="font-size:0.74rem;font-weight:700;opacity:0.8;margin-bottom:6px;">PUBLIC SPACE</div>
+                <h4 style="font-size:1rem;font-weight:700;">Free Dev Resources</h4>
+                <p class="pub-muted" style="margin-top:4px;">24 curated tools, templates &amp; guides.</p>
+              </div>
+              <div class="pub-card">
+                <div style="font-size:0.74rem;font-weight:700;opacity:0.8;margin-bottom:6px;">MEDIA / RESUME</div>
+                <h4 style="font-size:1rem;font-weight:700;">Portfolio PDF</h4>
+                <p class="pub-muted" style="margin-top:4px;">Updated Nov 2026 · 1.8 MB</p>
+              </div>
+              <div class="pub-card">
+                <div style="font-size:0.74rem;font-weight:700;opacity:0.8;margin-bottom:6px;">LATEST VIDEO</div>
+                <h4 style="font-size:1rem;font-weight:700;">How I Organize 50+ Repos</h4>
+                <p class="pub-muted" style="margin-top:4px;">YouTube · 12 min watch ↗</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE SVG -->
+    <section id="architecture">
+      <div class="section-head">
+        <div class="eyebrow">03 · System Architecture &amp; Dataflow</div>
+        <h2>How It Works Under the Hood</h2>
+        <p>Edge-cached public hubs + Postgres Row-Level Security (RLS) + zero-egress R2 storage keep performance fast and hosting at $0/month.</p>
+      </div>
+      <div class="card" style="padding:20px;overflow-x:auto;">
+        <svg viewBox="0 0 1060 340" width="100%" style="min-width:720px;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gIndigo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#059669" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#0d9488" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e11d48" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.18" />
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+            </marker>
+          </defs>
+
+          <!-- Client Layer -->
+          <rect x="20" y="30" width="230" height="120" rx="16" fill="url(#gIndigo)" stroke="#6366f1" stroke-width="1.5" />
+          <text x="40" y="62" fill="#e0e7ff" font-size="14" font-weight="700">Private Workspace</text>
+          <text x="40" y="84" fill="#94a3b8" font-size="11.5">• Bento / Sections / List</text>
+          <text x="40" y="103" fill="#94a3b8" font-size="11.5">• In-Memory Ctrl+K Index</text>
+          <text x="40" y="122" fill="#94a3b8" font-size="11.5">• JSON / MD Export</text>
+
+          <rect x="20" y="190" width="230" height="120" rx="16" fill="url(#gCoral)" stroke="#f43f5e" stroke-width="1.5" />
+          <text x="40" y="222" fill="#ffe4e6" font-size="14" font-weight="700">Public &amp; Unlisted Hubs</text>
+          <text x="40" y="244" fill="#94a3b8" font-size="11.5">• /u/username (ISR Edge)</text>
+          <text x="40" y="263" fill="#94a3b8" font-size="11.5">• /s/token (Unlisted noindex)</text>
+          <text x="40" y="282" fill="#94a3b8" font-size="11.5">• Creator Themes &amp; Clicks</text>
+
+          <!-- Next.js API Layer -->
+          <rect x="330" y="85" width="250" height="170" rx="16" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+          <text x="352" y="118" fill="#f8fafc" font-size="14.5" font-weight="700">Next.js App Router (Vercel)</text>
+          <text x="352" y="142" fill="#94a3b8" font-size="11.5">• Server Actions &amp; Route Handlers</text>
+          <text x="352" y="162" fill="#94a3b8" font-size="11.5">• Zod Schema Validation</text>
+          <text x="352" y="182" fill="#94a3b8" font-size="11.5">• SSRF-Safe Metadata Unfurler</text>
+          <text x="352" y="202" fill="#94a3b8" font-size="11.5">• Domain Adapters (GH/Drive/YT)</text>
+          <text x="352" y="222" fill="#34d399" font-size="11.5" font-weight="600">• Edge ISR Cache for Public Hubs</text>
+
+          <!-- Data Layer -->
+          <rect x="670" y="25" width="365" height="92" rx="16" fill="url(#gEmerald)" stroke="#10b981" stroke-width="1.5" />
+          <text x="692" y="55" fill="#d1fae5" font-size="14" font-weight="700">Supabase Postgres + Auth + RLS</text>
+          <text x="692" y="77" fill="#cbd5e1" font-size="11.5">Users · Spaces · Sections · Cards · Tags · Clicks</text>
+          <text x="692" y="96" fill="#6ee7b7" font-size="11">Row-Level Security enforces strict private isolation</text>
+
+          <rect x="670" y="132" width="365" height="82" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+          <text x="692" y="162" fill="#fef3c7" font-size="14" font-weight="700">Cloudflare R2 Object Storage</text>
+          <text x="692" y="183" fill="#94a3b8" font-size="11.5">Capped 5–10 MB PDFs &amp; Images · Signed Private URLs</text>
+          <text x="692" y="200" fill="#fbbf24" font-size="11">10 GB Free · $0 Egress Bandwidth</text>
+
+          <rect x="670" y="230" width="365" height="82" rx="16" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5" />
+          <text x="692" y="260" fill="#cffafe" font-size="14" font-weight="700">External Cloud &amp; Web Sources</text>
+          <text x="692" y="281" fill="#94a3b8" font-size="11.5">GitHub · Google Drive · Notion · Figma · YouTube · OG Tags</text>
+          <text x="692" y="298" fill="#22d3ee" font-size="11">Cached metadata = fast cards &amp; minimal external calls</text>
+
+          <!-- Arrows -->
+          <line x1="250" y1="90" x2="328" y2="145" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)" />
+          <line x1="250" y1="250" x2="328" y2="195" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)" />
+          <line x1="580" y1="135" x2="668" y2="75" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow)" />
+          <line x1="580" y1="172" x2="668" y2="172" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow)" />
+          <line x1="580" y1="210" x2="668" y2="268" stroke="#06b6d4" stroke-width="1.6" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- DESIGN SYSTEM -->
+    <section id="design">
+      <div class="section-head">
+        <div class="eyebrow">04 · Visual Design System</div>
+        <h2>Modern Bento Glass + Playful Creator Palette</h2>
+        <p>Click any color swatch to copy its hex token. Crisp dark/light surfaces for focus, vibrant creator accents for public hubs.</p>
+      </div>
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="swatch" onclick="copyHex('#070B14')">
+          <div class="swatch-color" style="background:#070B14;"></div>
+          <div class="swatch-info"><div class="swatch-name">Obsidian Canvas</div><div class="swatch-hex mono">#070B14 · Workspace BG</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#6366F1')">
+          <div class="swatch-color" style="background:#6366F1;"></div>
+          <div class="swatch-info"><div class="swatch-name">Electric Indigo</div><div class="swatch-hex mono">#6366F1 · Primary Action</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#10B981')">
+          <div class="swatch-color" style="background:#10B981;"></div>
+          <div class="swatch-info"><div class="swatch-name">Signal Emerald</div><div class="swatch-hex mono">#10B981 · Public / Active</div></div>
+        </div>
+        <div class="swatch" onclick="copyHex('#F43F5E')">
+          <div class="swatch-color" style="background:#F43F5E;"></div>
+          <div class="swatch-info"><div class="swatch-name">Creator Coral</div><div class="swatch-hex mono">#F43F5E · Hub Accent</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Typography Scale</h3>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+            <div><span style="font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;">Display / Hero</span> <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Inter 800 · -0.03em</span></div>
+            <div><span style="font-size:1.1rem;font-weight:700;">Card Title &amp; Section</span> <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Inter 700 · 16–18px</span></div>
+            <div><span style="font-size:0.92rem;color:var(--text-muted);">Body &amp; Resource Description</span> <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Inter 400 · 14–15px</span></div>
+            <div><span class="mono" style="font-size:0.84rem;color:#a5b4fc;">/u/alexdev · Ctrl+K · github.com/repo</span> <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">JetBrains Mono 500</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>3 Space Layout Modes</h3>
+          <p style="margin-bottom:12px;">Every Space chooses the layout that best fits its content:</p>
+          <div class="grid-3" style="gap:10px;">
+            <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+              <strong style="font-size:0.84rem;">Bento Grid</strong>
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">1×1, 2×1, 2×2 visual tiles for profiles &amp; projects.</div>
+            </div>
+            <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+              <strong style="font-size:0.84rem;">Sections</strong>
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Titled groups for structured docs &amp; kits.</div>
+            </div>
+            <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+              <strong style="font-size:0.84rem;">Compact List</strong>
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">High-density keyboard-first bookmark view.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section id="requirements">
+      <div class="section-head">
+        <div class="eyebrow">05 · Engineering Specification</div>
+        <h2>Functional &amp; Non-Functional Requirements</h2>
+        <p>Core v1 requirements engineered for reliability, privacy, and zero-cost operation.</p>
+      </div>
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Functional Requirement (v1)</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">FR-01</td><td>Google &amp; GitHub OAuth + Email Magic Link + unique <code>@username</code> claiming.</td></tr>
+              <tr><td class="mono">FR-02</td><td>Space-as-Canvas CRUD with Bento Grid, Sections &amp; Compact List modes.</td></tr>
+              <tr><td class="mono">FR-03</td><td>Universal Smart Cards + SSRF-safe server-side OG/Favicon unfurler.</td></tr>
+              <tr><td class="mono">FR-04</td><td>Dedicated Project Cards (Repo + Live + Docs + Status + Tags).</td></tr>
+              <tr><td class="mono">FR-05</td><td>Hybrid Documents: Cloud links (Drive/Notion/Figma) + 5–10 MB R2 uploads.</td></tr>
+              <tr><td class="mono">FR-06</td><td>Drag-and-drop card sorting + Bento tile resizing + keyboard fallback.</td></tr>
+              <tr><td class="mono">FR-07</td><td>Global <code>Ctrl+K</code> fuzzy command palette (&lt;50 ms local search).</td></tr>
+              <tr><td class="mono">FR-08</td><td>3-Tier Visibility (Private / Unlisted Token / Public) + Public Themes.</td></tr>
+              <tr><td class="mono">FR-09</td><td>Privacy-friendly click counts + 1-click JSON &amp; Markdown Export/Import.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Non-Functional Target</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Performance</strong></td><td>Public hub LCP <strong>&lt; 1.2s</strong> via Next.js Edge ISR caching.</td></tr>
+              <tr><td><strong>Quick Access</strong></td><td><code>Ctrl+K</code> search response <strong>&lt; 50 ms</strong> on client index.</td></tr>
+              <tr><td><strong>Data Isolation</strong></td><td>Postgres <strong>Row-Level Security (RLS)</strong> on every table + signed private R2 URLs.</td></tr>
+              <tr><td><strong>SSRF Safety</strong></td><td>Metadata fetcher blocks internal/loopback IPs, enforces timeouts &amp; max body size.</td></tr>
+              <tr><td><strong>Accessibility</strong></td><td>WCAG 2.1 AA contrast + full keyboard navigation across workspace &amp; palette.</td></tr>
+              <tr><td><strong>Portability</strong></td><td>Versioned JSON export (<code>schemaVersion: 1</code>) + Docker Compose self-hosting.</td></tr>
+              <tr><td><strong>Backward Compat</strong></td><td>Additive SQL migrations only; never break existing user data or URLs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE HOSTING ECONOMICS -->
+    <section id="economics">
+      <div class="section-head">
+        <div class="eyebrow">06 · Infrastructure &amp; Privacy Economics</div>
+        <h2>$0/Month Live Deployment Strategy</h2>
+        <p>Engineered to run live for free across MVP and early community adoption, with self-hosting for infinite scale.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Service</th><th>Free Tier Allowance</th><th>Cost</th><th>Scaling Safeguard</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>App &amp; Edge CDN</strong></td><td>Vercel Hobby / Cloudflare Pages</td><td>100 GB bandwidth + Serverless</td><td class="mono" style="color:#34d399;">$0/mo</td><td>ISR caches viral public hubs at Edge</td></tr>
+            <tr><td><strong>Database &amp; Auth</strong></td><td>Supabase Free</td><td>500 MB Postgres + 50,000 MAU</td><td class="mono" style="color:#34d399;">$0/mo</td><td>Metadata JSON is tiny (~1 KB/card)</td></tr>
+            <tr><td><strong>File Storage</strong></td><td>Cloudflare R2</td><td>10 GB storage + <strong>$0 egress</strong></td><td class="mono" style="color:#34d399;">$0/mo</td><td>5–10 MB cap + cloud doc linking</td></tr>
+            <tr><td><strong>Self-Hosting</strong></td><td>Docker / 1-Click Deploy</td><td>Unlimited (user-hosted)</td><td class="mono" style="color:#34d399;">$0/mo</td><td>MIT open-source community ownership</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <div class="section-head">
+        <div class="eyebrow">07 · Delivery Plan</div>
+        <h2>Phased Open-Source Roadmap</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card phase-card">
+          <span class="phase-num" style="background:rgba(99,102,241,0.2);color:#a5b4fc;">PHASE 1 · LIVE MVP</span>
+          <h3>Core 50/50 Hub</h3>
+          <ul class="check-list">
+            <li>OAuth + Username + Starter Templates</li>
+            <li>Spaces-as-Canvases (Bento / Sections / List)</li>
+            <li>Universal Smart Cards + Project Cards</li>
+            <li>Hybrid Docs (Cloud Links + R2 Uploads)</li>
+            <li>Global Ctrl+K Launcher &amp; Public /u/ Hub</li>
+            <li>Themes, Click Counts &amp; JSON/MD Export</li>
+          </ul>
+        </div>
+        <div class="card phase-card">
+          <span class="phase-num" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">PHASE 2 · POWER UX</span>
+          <h3>Ecosystem &amp; Imports</h3>
+          <ul class="check-list">
+            <li>Browser Extension &amp; 1-Click Bookmarklet</li>
+            <li>Browser Bookmark &amp; Linktree Importer</li>
+            <li>Live GitHub Repo Stats Refresh</li>
+            <li>Shared / Collaborative Team Spaces</li>
+            <li>Privacy-First Analytics Trends</li>
+          </ul>
+        </div>
+        <div class="card phase-card">
+          <span class="phase-num" style="background:rgba(244,63,94,0.2);color:#fda4af;">PHASE 3 · SCALE</span>
+          <h3>Self-Host &amp; Plugins</h3>
+          <ul class="check-list">
+            <li>Docker Compose &amp; 1-Click Deploy</li>
+            <li>Custom Domain Mapping (Cloudflare)</li>
+            <li>Optional Creator Tip/Store Plugins</li>
+            <li>Public REST API &amp; CLI (<code>hubos add</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>HubOS *(Working Title)*</strong> · Open-Source Product Blueprint &amp; Design System · MIT License<br />
+      Ready for GitHub &amp; Antigravity Remote Project onboarding.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    function switchMockup(mode) {
+      const priv = document.getElementById('view-private');
+      const pub = document.getElementById('view-public');
+      const tabPriv = document.getElementById('tab-private');
+      const tabPub = document.getElementById('tab-public');
+      const url = document.getElementById('mock-url');
+      if (mode === 'private') {
+        priv.classList.remove('hidden'); pub.classList.add('hidden');
+        tabPriv.classList.add('active'); tabPub.classList.remove('active');
+        url.textContent = 'app.hubos.dev/workspace';
+      } else {
+        pub.classList.remove('hidden'); priv.classList.add('hidden');
+        tabPub.classList.add('active'); tabPriv.classList.remove('active');
+        url.textContent = 'hubos.dev/u/alexdev';
+      }
+    }
+
+    function filterCards(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('#bento-cards .bento-tile').forEach(el => {
+        const hay = (el.textContent + ' ' + (el.dataset.tags || '')).toLowerCase();
+        el.style.display = !term || hay.includes(term) ? '' : 'none';
+      });
+    }
+
+    function setPubTheme(cls) {
+      const el = document.getElementById('pub-canvas');
+      el.className = 'pub-wrap ' + cls;
+    }
+
+    function copyHex(hex) {
+      if (navigator.clipboard) navigator.clipboard.writeText(hex);
+      const t = document.getElementById('toast');
+      t.textContent = 'Copied ' + hex;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1600);
+    }
+  </script>
+</body>
+</html>
