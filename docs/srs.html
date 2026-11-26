@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>foliodock — Software Requirements Specification (SRS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --coral: #f43f5e;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --r-lg: 18px;
+      --r-md: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(850px 480px at 8% 0%, rgba(99, 102, 241, 0.2), transparent 60%),
+        radial-gradient(700px 420px at 92% 6%, rgba(16, 185, 129, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Layout with TOC Sidebar */
+    .shell {
+      max-width: 1240px; margin: 0 auto; padding: 0 24px 64px;
+      display: grid; grid-template-columns: 240px 1fr; gap: 28px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px); background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border); margin-bottom: 28px;
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--indigo), var(--coral));
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.85rem;
+    }
+    .btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+    }
+
+    .toc {
+      position: sticky; top: 82px; align-self: start;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 18px; backdrop-filter: blur(12px);
+    }
+    .toc-title {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); font-weight: 700; margin-bottom: 10px;
+    }
+    .toc a {
+      display: block; padding: 6px 8px; border-radius: 8px; font-size: 0.83rem;
+      color: var(--muted); text-decoration: none; transition: all 0.15s;
+    }
+    .toc a:hover { background: rgba(99, 102, 241, 0.15); color: #fff; }
+
+    /* Document Header */
+    .doc-hero {
+      background: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(15,23,42,0.9));
+      border: 1px solid var(--border-strong); border-radius: 22px; padding: 30px; margin-bottom: 28px;
+    }
+    .doc-badge {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; background: rgba(99,102,241,0.2);
+      border: 1px solid rgba(99,102,241,0.4); color: #c7d2fe; margin-bottom: 14px;
+    }
+    .doc-hero h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .doc-hero p { color: var(--muted); max-width: 740px; }
+    .meta-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    .meta-item span { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .meta-item strong { font-size: 0.88rem; }
+
+    /* Sections */
+    section { margin-bottom: 34px; scroll-margin-top: 84px; }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; font-weight: 700;
+      color: #818cf8; background: rgba(99,102,241,0.15); padding: 3px 9px; border-radius: 8px;
+    }
+    .sec-head h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 20px; margin-bottom: 14px; backdrop-filter: blur(10px);
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.9rem; color: var(--muted); }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+    .card li { margin-bottom: 5px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    /* Badges */
+    .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .p-must { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
+    .p-should { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .p-could { background: rgba(6,182,212,0.18); color: #67e8f9; border: 1px solid rgba(6,182,212,0.35); }
+    .b-pass { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg);
+      background: var(--surface); margin-bottom: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); background: rgba(255,255,255,0.03);
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 6px; color: #c7d2fe;
+    }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .meta-strip, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .topbar, .toc { display: none !important; }
+      .shell { display: block; padding: 0; }
+      .card, .doc-hero, .table-wrap { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+      .card p, .card li, .doc-hero p, th { color: #334155; }
+      code { background: #f1f5f9; color: #1e1b4b; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <span>foliodock · Software Requirements Specification (SRS)</span>
+      </div>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- TABLE OF CONTENTS -->
+    <aside class="toc">
+      <div class="toc-title">SRS Contents (IEEE 830)</div>
+      <a href="#s1">1. Introduction</a>
+      <a href="#s2">2. Overall Description</a>
+      <a href="#s3">3. Functional Requirements</a>
+      <a href="#s4">4. External Interfaces</a>
+      <a href="#s5">5. Non-Functional Requirements</a>
+      <a href="#s6">6. Data &amp; Visibility Model</a>
+      <a href="#s7">7. Verification Matrix</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div class="doc-hero">
+        <div class="doc-badge">IEEE 830 / ISO 29148 Structured Specification</div>
+        <h1>Software Requirements Specification</h1>
+        <p>
+          Complete functional, interface, security, and non-functional specification for <strong>foliodock</strong> *(Working Title)* —
+          an open-source, 50/50 personal resource command center and customizable public creator hub engineered to run live for $0/month.
+        </p>
+        <div class="meta-strip">
+          <div class="meta-item"><span>Document ID</span><strong class="mono">SRS-FOLIODOCK-1.0</strong></div>
+          <div class="meta-item"><span>Status</span><strong style="color:#34d399;">Approved for v1 MVP</strong></div>
+          <div class="meta-item"><span>License</span><strong>MIT Open Source</strong></div>
+          <div class="meta-item"><span>Target Stack</span><strong>Next.js · Supabase · R2</strong></div>
+        </div>
+      </div>
+
+      <!-- 1. INTRODUCTION -->
+      <section id="s1">
+        <div class="sec-head"><span class="sec-num">1.0</span><h2>Introduction</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1.1 Purpose</h3>
+            <p>This SRS defines the exact behavioral, architectural, data-security, and quality requirements for <strong>foliodock v1.0</strong>. It serves as the authoritative engineering contract for contributors, AI coding agents, and QA verification.</p>
+          </div>
+          <div class="card">
+            <h3>1.2 Product Scope</h3>
+            <p>foliodock unifies private resource organization (projects, links, documents, socials, notes) with Beacons-style public hub publishing. Users organize items once inside flexible <strong>Spaces</strong> and selectively expose any Space or Card via 3-tier visibility.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Term / Acronym</th><th>Definition</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Space (Canvas)</strong></td><td>A user-created collection functioning as both an organizational container and a layout canvas (<code>bento</code>, <code>sections</code>, or <code>list</code>).</td></tr>
+              <tr><td><strong>Smart Resource Card</strong></td><td>A polymorphic content block (Link, Project, Social, Document, Note, Embed) enriched with auto-fetched metadata.</td></tr>
+              <tr><td><strong>RLS</strong></td><td>PostgreSQL Row-Level Security policies enforced directly at the database engine layer to isolate private records.</td></tr>
+              <tr><td><strong>ISR</strong></td><td>Incremental Static Regeneration — caches public <code>/u/username</code> pages at the CDN edge and revalidates on edit.</td></tr>
+              <tr><td><strong>SSRF</strong></td><td>Server-Side Request Forgery — mitigated by strict IP/CIDR filtering inside the URL metadata unfurler.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. OVERALL DESCRIPTION -->
+      <section id="s2">
+        <div class="sec-head"><span class="sec-num">2.0</span><h2>Overall Description</h2></div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Primary User: Maker / Dev</h3>
+            <p>Organizes GitHub repos, live demos, API docs, Figma links, and personal bookmarks; shares a polished <code>/u/username</code> developer portfolio.</p>
+          </div>
+          <div class="card">
+            <h3>Secondary: Creator / Student</h3>
+            <p>Uses universal smart cards for YouTube, Drive docs, PDFs, Notion pages, and social channels; shares public creator hubs or unlisted client kits.</p>
+          </div>
+          <div class="card">
+            <h3>Visitor (Unauthenticated)</h3>
+            <p>Views published <code>/u/username</code> hubs or unlisted <code>/s/token</code> spaces with fast page loads (&lt;1.2s) and zero login walls.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2.2 Operating Environment &amp; Constraints</h3>
+          <ul>
+            <li><strong>Runtime &amp; Hosting:</strong> Next.js App Router (Node/Edge) deployed on Vercel Hobby or Cloudflare Pages ($0/mo free tier).</li>
+            <li><strong>Database &amp; Auth:</strong> Supabase PostgreSQL + Supabase Auth (Google OAuth, GitHub OAuth, Email Magic Link).</li>
+            <li><strong>Binary Storage Constraint:</strong> Direct uploads capped at <strong>5–10 MB per file</strong> on Cloudflare R2 (10 GB free, $0 egress); heavy documents use smart cloud links.</li>
+            <li><strong>Browser Support:</strong> Latest 2 versions of Chrome, Edge, Firefox, Safari (desktop + mobile responsive viewports).</li>
+            <li><strong>Self-Hosting Constraint:</strong> All services must remain portable via standard environment variables and Docker Compose.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. FUNCTIONAL REQUIREMENTS -->
+      <section id="s3">
+        <div class="sec-head"><span class="sec-num">3.0</span><h2>Functional Requirements (By Module)</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Module</th><th>Requirement Specification</th><th>Priority</th><th>Acceptance Criteria</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">FR-01</td><td>Auth</td>
+                <td>Support OAuth (Google, GitHub) and Email Magic Link sign-in via Supabase Auth.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>User authenticates in &lt;3 clicks; session persists across reloads; no raw passwords stored.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-02</td><td>Onboarding</td>
+                <td>Claim unique <code>@username</code> (alphanumeric/hyphens, 3–30 chars) with reserved-route blocklist and starter template picker.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Duplicate or reserved slugs rejected in real time; starter Space pre-populated on selection.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-03</td><td>Spaces</td>
+                <td>Full CRUD for Spaces: create, rename, icon picker, reorder, duplicate, archive, delete, and designate one Primary Hub.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Changes reflect immediately in sidebar and persist to Postgres; deleting prompts confirmation.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-04</td><td>Layouts</td>
+                <td>Switch any Space between <code>Bento Grid</code> (1×1, 2×1, 1×2, 2×2), <code>Structured Sections</code>, and <code>Compact List</code>.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Layout preference saves per Space and renders identically on public view when published.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-05</td><td>Smart Cards</td>
+                <td>Create polymorphic cards: <code>link</code>, <code>project</code>, <code>social</code>, <code>doc</code>, <code>note</code>, <code>embed</code> with drag-and-drop reordering and keyboard fallback.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Order persists via integer/lexorank sort key; cards support tagging and pinning.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-06</td><td>Unfurler</td>
+                <td>Server-side URL metadata fetcher extracts OG title, description, favicon, cover image, and provider type (GitHub, Drive, Figma, YouTube, Notion, Spotify).</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Pasting a valid URL populates card fields in &lt;2s; graceful fallback if target blocks scraping.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-07</td><td>Project Card</td>
+                <td>Structured Project Card supporting sub-links (Repo, Live Demo, Docs, Video), status pill (<code>Active</code>/<code>Shipped</code>/<code>WIP</code>/<code>Archived</code>), and tech tags.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>All sub-links clickable individually; renders as rich 2×1 or 2×2 tile in Bento mode.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-08</td><td>Hybrid Docs</td>
+                <td>Attach external cloud document links OR upload files (PDF, PNG, JPG, SVG, MD) up to 10 MB to Cloudflare R2.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Files &gt;10 MB or disallowed MIME types rejected client &amp; server side; private files require signed URL.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-09</td><td>Ctrl+K</td>
+                <td>Global keyboard command palette searching all Spaces, Card titles, URLs, Tags, and Notes with fuzzy matching and quick actions.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Opens via <code>Ctrl+K</code>/<code>Cmd+K</code>; filters 500+ cards in &lt;50 ms; <code>Enter</code> opens, <code>Cmd+C</code> copies URL.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-10</td><td>Visibility</td>
+                <td>3-tier visibility per Space (<code>private</code>, <code>unlisted</code>, <code>public</code>) and per Card (<code>inherit</code>, <code>private</code>, <code>public</code>).</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Private items return 404/empty to unauthenticated users; unlisted routes include <code>noindex</code> header.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-11</td><td>Themes</td>
+                <td>Public Hub theme customizer with Modern Bento Glass &amp; Playful Creator presets, accent color, card radius, and background mesh.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Live preview updates immediately; saved JSON theme config renders consistently on mobile &amp; desktop.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-12</td><td>Analytics</td>
+                <td>Privacy-friendly aggregated click counter per card and view counter per public Space (no third-party cookies or PII).</td>
+                <td><span class="tag p-should">Should</span></td>
+                <td>Clicking a public card increments daily bucket count asynchronously without blocking navigation.</td>
+              </tr>
+              <tr>
+                <td class="mono">FR-13</td><td>Portability</td>
+                <td>1-click workspace export to versioned JSON (<code>schemaVersion: 1</code>) and Markdown directory, plus validated JSON import.</td>
+                <td><span class="tag p-must">Must</span></td>
+                <td>Exported JSON re-imports cleanly into a new account without data loss or duplicate crashes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. EXTERNAL INTERFACES -->
+      <section id="s4">
+        <div class="sec-head"><span class="sec-num">4.0</span><h2>External Interface Requirements</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Endpoint / Route</th><th>Method</th><th>Auth</th><th>Purpose &amp; Contract</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">/api/unfurl</td><td><code>POST</code></td><td>Owner JWT</td><td>Accepts <code>{ url }</code>, validates public IP (anti-SSRF), returns <code>{ title, description, favicon, ogImage, provider }</code>.</td></tr>
+              <tr><td class="mono">/api/uploads/presign</td><td><code>POST</code></td><td>Owner JWT</td><td>Validates MIME type &amp; byte size (&le;10 MB), returns short-lived Cloudflare R2 presigned PUT URL.</td></tr>
+              <tr><td class="mono">/api/files/[key]</td><td><code>GET</code></td><td>RLS Check</td><td>Verifies ownership or public/unlisted Space access, redirects to 60s signed R2 download URL.</td></tr>
+              <tr><td class="mono">/api/track/click</td><td><code>POST</code></td><td>Public</td><td>Rate-limited beacon incrementing daily aggregate counter for <code>card_id</code> (no IP/cookie stored).</td></tr>
+              <tr><td class="mono">/api/export</td><td><code>GET</code></td><td>Owner JWT</td><td>Streams <code>?format=json|md</code> full backup of the authenticated user's Spaces, Sections, Cards, and Tags.</td></tr>
+              <tr><td class="mono">/u/[username]/[slug?]</td><td><code>GET</code></td><td>Public (ISR)</td><td>Server-rendered public hub page cached at Edge; revalidated via <code>revalidatePath()</code> on owner edits.</td></tr>
+              <tr><td class="mono">/s/[share_token]</td><td><code>GET</code></td><td>Token</td><td>Renders an unlisted Space via cryptographically random 128-bit token with <code>X-Robots-Tag: noindex</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. NON-FUNCTIONAL REQUIREMENTS -->
+      <section id="s5">
+        <div class="sec-head"><span class="sec-num">5.0</span><h2>Non-Functional Requirements (NFR)</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>5.1 Performance SLAs</h3>
+            <ul>
+              <li>Public <code>/u/username</code> Largest Contentful Paint (LCP): <strong>&lt; 1.2s</strong> on 4G mobile.</li>
+              <li><code>Ctrl+K</code> fuzzy search latency: <strong>&lt; 50 ms</strong> for up to 1,000 cards.</li>
+              <li>URL metadata unfurling timeout: hard cap at <strong>4,000 ms</strong> with fallback.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>5.2 Security &amp; Privacy</h3>
+            <ul>
+              <li><strong>Postgres RLS:</strong> Enabled on 100% of tables; default-deny for unauthenticated queries.</li>
+              <li><strong>SSRF Guard:</strong> Block RFC1918, loopback, link-local, and metadata IPs (<code>169.254.169.254</code>).</li>
+              <li><strong>XSS Prevention:</strong> Sanitize Markdown notes &amp; enforce strict URL schemes (<code>https:</code>, <code>http:</code>, <code>mailto:</code>).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>5.3 Accessibility &amp; UX</h3>
+            <ul>
+              <li>WCAG 2.1 Level AA color contrast across all preset themes (dark &amp; light).</li>
+              <li>Full keyboard navigation for <code>Ctrl+K</code>, Space switching, and card reordering.</li>
+              <li>Responsive layouts tested from 360px mobile to 1920px ultrawide.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>5.4 Maintainability &amp; Compatibility</h3>
+            <ul>
+              <li>Strict TypeScript + Zod runtime validation on all Server Actions &amp; APIs.</li>
+              <li>Additive SQL migrations only; versioned JSON schemas for safe upgrades.</li>
+              <li>Zero vendor lock-in: S3-compatible storage client &amp; standard Postgres SQL.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DATA & VISIBILITY MODEL -->
+      <section id="s6">
+        <div class="sec-head"><span class="sec-num">6.0</span><h2>Data Security &amp; 3-Tier Visibility Matrix</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Space Visibility</th><th>Card Visibility</th><th>Owner View</th><th>Unlisted Link (/s/token)</th><th>Public Hub (/u/user)</th><th>Search Engine Index</th></tr></thead>
+            <tbody>
+              <tr><td><code>private</code></td><td>Any</td><td><span class="tag b-pass">Visible</span></td><td>Blocked (404)</td><td>Blocked (404)</td><td>No</td></tr>
+              <tr><td><code>unlisted</code></td><td><code>inherit</code> / <code>public</code></td><td><span class="tag b-pass">Visible</span></td><td><span class="tag b-pass">Visible</span></td><td>Hidden</td><td><code>noindex</code></td></tr>
+              <tr><td><code>unlisted</code></td><td><code>private</code></td><td><span class="tag b-pass">Visible</span></td><td>Hidden</td><td>Hidden</td><td>No</td></tr>
+              <tr><td><code>public</code></td><td><code>inherit</code> / <code>public</code></td><td><span class="tag b-pass">Visible</span></td><td><span class="tag b-pass">Visible</span></td><td><span class="tag b-pass">Visible</span></td><td>Indexable (opt-out toggle)</td></tr>
+              <tr><td><code>public</code></td><td><code>private</code></td><td><span class="tag b-pass">Visible</span></td><td>Hidden</td><td>Hidden</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. VERIFICATION MATRIX -->
+      <section id="s7">
+        <div class="sec-head"><span class="sec-num">7.0</span><h2>Verification &amp; Traceability Matrix</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Requirement Group</th><th>Verification Method</th><th>Target Phase</th></tr></thead>
+            <tbody>
+              <tr><td>Auth, Username &amp; RLS Isolation (FR-01, FR-02, FR-10)</td><td>Automated Postgres RLS integration tests + E2E Playwright auth flow</td><td>Phase 1 (MVP)</td></tr>
+              <tr><td>Space-as-Canvas &amp; Smart Cards (FR-03 – FR-07)</td><td>Unit tests (Zod schemas) + Drag-and-drop &amp; layout persistence E2E</td><td>Phase 1 (MVP)</td></tr>
+              <tr><td>Unfurler &amp; R2 Uploads (FR-06, FR-08, NFR 5.2)</td><td>SSRF negative test suite (private IP rejection) + 10 MB MIME guard tests</td><td>Phase 1 (MVP)</td></tr>
+              <tr><td>Ctrl+K &amp; Public Hub Performance (FR-09, FR-11, NFR 5.1)</td><td>Lighthouse CI (LCP &lt;1.2s) + 1,000-card client search benchmark (&lt;50 ms)</td><td>Phase 1 (MVP)</td></tr>
+              <tr><td>Export / Import Portability (FR-13)</td><td>Round-trip JSON export → fresh account import integrity test</td><td>Phase 1 (MVP)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Product Requirements & Architecture Document (PRD)
 
-**Project:** HubOS *(Working Title — TBD)*  
+**Project:** foliodock *(Working Title — TBD)*  
 **License:** MIT (Open Source)  
 **Target Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · Supabase (Postgres + Auth + RLS) · Cloudflare R2 · Vercel  
 **Hosting Cost Goal:** \$0/month for MVP, Demo & Early Community Scale  
@@ -11,7 +11,7 @@
 
 Modern users juggle dozens of fragmented tools: browser bookmarks for links, Notion/Google Drive for docs, GitHub for code, and Beacons.ai/Linktree for sharing a public profile. Updating them separately creates constant duplication and clutter.
 
-**HubOS** unifies both worlds into a **50/50 Personal Command Center + Public Creator Hub**:
+**foliodock** unifies both worlds into a **50/50 Personal Command Center + Public Creator Hub**:
 - **Private Side (50%):** A fast, structured workspace where you organize Projects, Links, Socials, Documents, and Notes across flexible **Spaces** with sub-second `Ctrl+K` / `Cmd+K` quick access.
 - **Public Side (50%):** One-click publishing that turns any Space or your main profile into a polished, expressive, Beacons-style public hub (`/u/username` or `/u/username/space-slug`) with rich themes, bento layouts, and zero paywalls.
 
@@ -37,7 +37,7 @@ Modern users juggle dozens of fragmented tools: browser bookmarks for links, Not
 
 ## 4. Information Architecture: Space-as-Canvas
 
-HubOS unifies structured organization with visual canvas freedom:
+foliodock unifies structured organization with visual canvas freedom:
 
 ```mermaid
 flowchart TD
@@ -232,7 +232,7 @@ erDiagram
 - [ ] 1-Click Self-Hosting (`docker-compose.yml` + Vercel Deploy button)
 - [ ] Custom Domain mapping (Cloudflare for SaaS)
 - [ ] Optional Creator Plugins (Tip jar / Stripe / Buy Me a Coffee / Newsletter opt-in webhook)
-- [ ] Public REST API & CLI tool (`hubos add <url>`)
+- [ ] Public REST API & CLI tool (`foliodock add <url>`)
 
 ---
 

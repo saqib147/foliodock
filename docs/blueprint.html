@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HubOS — Product Blueprint & Design System</title>
+  <title>foliodock — Product Blueprint & Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -297,7 +297,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark">H</div>
-        <span>HubOS <span style="font-weight:500;color:var(--text-muted);font-size:0.82rem;">Blueprint v1.0</span></span>
+        <span>foliodock <span style="font-weight:500;color:var(--text-muted);font-size:0.82rem;">Blueprint v1.0</span></span>
       </div>
       <nav class="nav-links">
         <a href="#usp">USP</a>
@@ -396,7 +396,7 @@
             <button class="tab-btn active" id="tab-private" onclick="switchMockup('private')">Private Workspace (Bento Glass)</button>
             <button class="tab-btn" id="tab-public" onclick="switchMockup('public')">Public Hub (/u/alexdev)</button>
           </div>
-          <span class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="mock-url">app.hubos.dev/workspace</span>
+          <span class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="mock-url">app.foliodock.app/workspace</span>
         </div>
 
         <!-- PRIVATE WORKSPACE MOCKUP -->
@@ -429,11 +429,11 @@
                       <span style="font-size:0.72rem;color:#818cf8;font-weight:700;">PROJECT CARD · 2×1</span>
                       <span class="vis-badge vis-pub">Active</span>
                     </div>
-                    <h4 style="font-size:1.05rem;margin-bottom:4px;">HubOS Open-Source Engine</h4>
+                    <h4 style="font-size:1.05rem;margin-bottom:4px;">foliodock Open-Source Engine</h4>
                     <p style="font-size:0.83rem;color:var(--text-muted);">Next.js + Supabase resource hub with universal metadata unfurling and bento canvas.</p>
                   </div>
                   <div class="bento-tag-row">
-                    <span class="mini-chip mono">github.com/alex/hubos</span>
+                    <span class="mini-chip mono">github.com/alex/foliodock</span>
                     <span class="mini-chip">Live Demo ↗</span>
                     <span class="mini-chip">PRD.md</span>
                   </div>
@@ -501,7 +501,7 @@
             <div class="bento-demo">
               <div class="pub-card span-2">
                 <div style="font-size:0.74rem;font-weight:700;opacity:0.8;margin-bottom:6px;">FEATURED PROJECT</div>
-                <h4 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">HubOS — Open-Source Resource Hub</h4>
+                <h4 style="font-size:1.15rem;font-weight:800;margin-bottom:6px;">foliodock — Open-Source Resource Hub</h4>
                 <p class="pub-muted" style="margin-bottom:12px;">Organize projects, links, socials &amp; docs in one place. Flip any collection public in 1 click.</p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <span class="mini-chip">★ 420 on GitHub</span>
@@ -772,7 +772,7 @@
             <li>Docker Compose &amp; 1-Click Deploy</li>
             <li>Custom Domain Mapping (Cloudflare)</li>
             <li>Optional Creator Tip/Store Plugins</li>
-            <li>Public REST API &amp; CLI (<code>hubos add</code>)</li>
+            <li>Public REST API &amp; CLI (<code>foliodock add</code>)</li>
           </ul>
         </div>
       </div>
@@ -781,7 +781,7 @@
 
   <footer>
     <div class="container">
-      <strong>HubOS *(Working Title)*</strong> · Open-Source Product Blueprint &amp; Design System · MIT License<br />
+      <strong>FolioDock</strong> · Open-Source Product Blueprint &amp; Design System · MIT License<br />
       Ready for GitHub &amp; Antigravity Remote Project onboarding.
     </div>
   </footer>
@@ -798,11 +798,11 @@
       if (mode === 'private') {
         priv.classList.remove('hidden'); pub.classList.add('hidden');
         tabPriv.classList.add('active'); tabPub.classList.remove('active');
-        url.textContent = 'app.hubos.dev/workspace';
+        url.textContent = 'app.foliodock.app/workspace';
       } else {
         pub.classList.remove('hidden'); priv.classList.add('hidden');
         tabPub.classList.add('active'); tabPriv.classList.remove('active');
-        url.textContent = 'hubos.dev/u/alexdev';
+        url.textContent = 'foliodock.app/u/alexdev';
       }
     }
 

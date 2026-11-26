@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>foliodock — Executive Project Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.17);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --coral: #f43f5e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 0% 0%, rgba(99,102,241,0.22), transparent 60%),
+        radial-gradient(800px 450px at 100% 10%, rgba(244,63,94,0.16), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+
+    /* Top Bar */
+    .bar {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--coral));
+      display: grid; place-items: center; color: #fff; font-weight: 800;
+    }
+    .btn {
+      padding: 8px 15px; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+      color: #fff; font-weight: 600; font-size: 0.82rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      border-radius: 24px; padding: 38px 34px; margin-bottom: 26px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.28) 0%, rgba(15,23,42,0.92) 55%, rgba(225,29,72,0.2) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .kicker {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: #c7d2fe; background: rgba(99,102,241,0.22);
+      border: 1px solid rgba(99,102,241,0.45); padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.1; margin-bottom: 14px;
+    }
+    .hero p { font-size: 1.04rem; color: #cbd5e1; max-width: 760px; }
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px;
+    }
+    .fact {
+      background: rgba(7,11,20,0.55); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .fact small { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .fact strong { font-size: 1.05rem; display: block; margin-top: 3px; }
+
+    /* Sections */
+    .sec { margin-bottom: 26px; }
+    .sec-title {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em;
+      color: #818cf8; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; backdrop-filter: blur(12px);
+    }
+    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
+    .card p, .card li { font-size: 0.89rem; color: var(--muted); }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .problem-card { border-left: 4px solid var(--coral); }
+    .solution-card { border-left: 4px solid var(--emerald); }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: rgba(255,255,255,0.03); }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: #34d399; font-weight: 700; }
+    .no { color: #64748b; }
+    .paid { color: #fbbf24; font-weight: 600; }
+
+    /* Next Steps Banner */
+    .cta {
+      border-radius: 20px; padding: 26px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(99,102,241,0.18));
+      border: 1px solid rgba(16,185,129,0.35);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    }
+    .step-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .step-pill {
+      font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 10px;
+      background: rgba(7,11,20,0.65); border: 1px solid var(--border-strong); color: #e2e8f0;
+    }
+
+    @media (max-width: 820px) {
+      .facts, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .btn { display: none !important; }
+      .hero, .card, .table-wrap, .cta { background: #fff; border-color: #cbd5e1; color: #0f172a; box-shadow: none; }
+      .hero p, .card p, .card li, th { color: #334155; }
+      .fact { background: #f8fafc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">
+        <div class="mark">H</div>
+        <span>foliodock · Project Brief</span>
+      </div>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <span class="kicker">Open-Source Project Brief · v1.0</span>
+      <h1>One Workspace for Everything You Use.<br />One Click to Share Anything You Want.</h1>
+      <p>
+        <strong>foliodock</strong> *(Working Title)* is a free, open-source, 50/50 platform that merges a fast personal resource command center
+        (projects, links, documents, socials, notes) with a vibrant, Beacons.ai-style public hub — built to run live for <strong>$0/month</strong>.
+      </p>
+      <div class="facts">
+        <div class="fact"><small>Core Model</small><strong style="color:#818cf8;">50/50 Dual Hub</strong></div>
+        <div class="fact"><small>Hosting Budget</small><strong style="color:#34d399;">$0 / mo Free Tier</strong></div>
+        <div class="fact"><small>License</small><strong>MIT Open Source</strong></div>
+        <div class="fact"><small>Primary Stack</small><strong class="mono" style="font-size:0.88rem;">Next.js + Supabase</strong></div>
+      </div>
+    </header>
+
+    <!-- PROBLEM VS SOLUTION -->
+    <section class="sec">
+      <div class="sec-title">01 · Problem &amp; Solution</div>
+      <div class="grid-2">
+        <div class="card problem-card">
+          <h3>The Problem: Fragmentation &amp; Paywalls</h3>
+          <ul>
+            <li><strong>Scattered digital life:</strong> Projects live on GitHub, docs on Drive/Notion, links in chaotic browser bookmarks, and socials on Beacons/Linktree.</li>
+            <li><strong>Double maintenance:</strong> Updating a project or link requires editing your private notes <em>and</em> your public bio page separately.</li>
+            <li><strong>Creator paywalls:</strong> Tools like Beacons.ai lock themes, analytics, and clean branding behind $10–$30/month subscriptions.</li>
+          </ul>
+        </div>
+        <div class="card solution-card">
+          <h3>The Solution: Space-as-Canvas Hub</h3>
+          <ul>
+            <li><strong>Organize once:</strong> Group Projects, Smart Links, Socials, Cloud Docs, and Uploads (5–10 MB) into clean <strong>Spaces</strong> with <code>Ctrl+K</code> instant search.</li>
+            <li><strong>Share anywhere:</strong> Toggle any Space or Card between <strong>Private</strong>, <strong>Unlisted (secret link)</strong>, or <strong>Public</strong> (<code>/u/username</code>).</li>
+            <li><strong>Universal Smart Engine:</strong> Developer-first defaults, yet rich previews, icons, and layouts that support virtually anything on the internet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITIVE LANDSCAPE -->
+    <section class="sec">
+      <div class="sec-title">02 · Competitive Landscape</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Capability</th><th>foliodock (Ours)</th><th>Beacons.ai</th><th>Bento.me</th><th>Raindrop.io</th><th>Notion</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Private Resource Organizer + Ctrl+K</strong></td><td class="yes">✓ Core (50%)</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓ (Heavy)</td></tr>
+            <tr><td><strong>Polished Public Creator Hub</strong></td><td class="yes">✓ Core (50%)</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">Basic list</td><td class="no">Doc style</td></tr>
+            <tr><td><strong>Multi-Link Project Cards</strong></td><td class="yes">✓ Native</td><td class="no">Flat links</td><td class="no">Single URL</td><td class="no">Single URL</td><td class="yes">Manual</td></tr>
+            <tr><td><strong>3-Tier Visibility (Private/Unlisted/Public)</strong></td><td class="yes">✓ Per Space/Card</td><td class="no">Public only</td><td class="no">Public only</td><td class="yes">Limited</td><td class="yes">✓</td></tr>
+            <tr><td><strong>Free, Open Source &amp; Self-Hostable</strong></td><td class="yes">✓ MIT ($0)</td><td class="paid">Freemium</td><td class="no">Closed</td><td class="paid">Freemium</td><td class="no">Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SCOPE, METRICS & RISKS -->
+    <section class="sec">
+      <div class="sec-title">03 · v1 Scope, Success Metrics &amp; Risk Mitigations</div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>v1 MVP Deliverables</h3>
+          <ul>
+            <li>OAuth (Google/GitHub) + <code>@username</code></li>
+            <li>Spaces-as-Canvases (Bento / Sections / List)</li>
+            <li>Universal Smart Cards + Project Cards</li>
+            <li>Hybrid Docs (Cloud Links + R2 Uploads)</li>
+            <li><code>Ctrl+K</code> Launcher + Public Themes</li>
+            <li>JSON/MD Export + Click Counts</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Success Metrics (KPIs)</h3>
+          <ul>
+            <li><strong>Time to First Hub:</strong> &lt; 2 minutes from sign-up to live <code>/u/username</code>.</li>
+            <li><strong>Speed:</strong> &lt; 1.2s public LCP; &lt; 50 ms <code>Ctrl+K</code> search.</li>
+            <li><strong>Operating Cost:</strong> $0/mo on Vercel + Supabase + Cloudflare R2.</li>
+            <li><strong>Open Source:</strong> Clean MIT repo with 1-click self-host docs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Key Risks &amp; Mitigations</h3>
+          <ul>
+            <li><strong>Storage abuse:</strong> Cap uploads at 5–10 MB + favor cloud links + R2 $0 egress.</li>
+            <li><strong>SSRF via unfurler:</strong> Strict private-IP blocklist &amp; 4s fetch timeout.</li>
+            <li><strong>Private data leaks:</strong> Postgres RLS enforced on every table + signed R2 URLs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMMEDIATE NEXT STEPS -->
+    <section class="cta">
+      <div>
+        <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:4px;">Ready to Move from Planning to Build</h3>
+        <p style="font-size:0.88rem;color:#cbd5e1;">All planning artifacts (Blueprint, PRD, SRS, and Project Brief) are finalized and ready for your Remote Project.</p>
+        <div class="step-pills">
+          <span class="step-pill">1. Push repo to GitHub</span>
+          <span class="step-pill">2. Attach to Antigravity Remote Project</span>
+          <span class="step-pill">3. Scaffold Phase 1 Next.js + Supabase MVP</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# HubOS *(Working Title)*
+# FolioDock
 
 > **Organize once, share anywhere.**  
 > An open-source, 50/50 personal resource command center and customizable public hub — built for developers, indie makers, creators, students, and anyone who wants to organize the internet without paywalls.
